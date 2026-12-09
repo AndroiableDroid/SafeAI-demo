@@ -1,0 +1,19 @@
+@import "tailwindcss" source(none);
+@source "./ui";
+@source "./dashboard.jsx";
+@theme {
+ --color-background:white; --color-foreground:#18181b; --color-card:white; --color-card-foreground:#18181b;
+ --color-border:#e4e4e7; --color-input:#dedee4; --color-primary:#18181b; --color-primary-foreground:white;
+ --color-muted:#f4f4f5; --color-muted-foreground:#62626d; --color-secondary:#f4f4f5; --color-secondary-foreground:#18181b;
+ --color-accent:#f4f4f5; --color-accent-foreground:#18181b; --color-ring:#8074dc;
+}
+*{border-color:var(--color-border)}
+body{background:#fafafa;color:#18181b;font:14px/1.5 Inter,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,summary,select{cursor:pointer}
+[data-slot=card]{padding:22px;gap:16px;min-width:0;box-shadow:0 1px 3px #00000008}
+#plot{overflow:auto}#plot svg{width:100%;min-width:580px}
+#plot circle:hover,#plot circle:focus{stroke:#c4b5fd;stroke-width:5}
+#readout{color:#60606b;font-size:12px}
+h2{font-size:18px;font-weight:600;letter-spacing:-.025em}
+@media(max-width:600px){[data-slot=card]{padding:16px}}
+
