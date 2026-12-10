@@ -2,5 +2,8 @@
 {
   "framework": null,
   "buildCommand": "npm run build",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/inspection", "destination": "/index.html" }
+  ]
 }
