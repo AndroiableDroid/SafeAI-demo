@@ -1,3 +1,4 @@
+import Inspection from './inspection'
 import React,{useState,useLayoutEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Activity,ArrowRight,TriangleAlert,Layers,Search,RotateCcw,DollarSign,ChartNoAxesCombined,Database,TrendingUp} from 'lucide-react'
@@ -26,7 +27,7 @@ function Dashboard({data}){
  return {name:g[0].service,before,after,delta:after-before}
  }).filter(w=>w.delta>0).sort((a,b)=>b.delta-a.delta)[0]
  useLayoutEffect(()=>{if(rows.length)chart(rows,dates,metric)},[service,start,end,metric])
- return <><header className="border-b bg-white"><nav className="max-w-7xl mx-auto px-5 flex items-center gap-3 h-16"><Activity className="bg-violet-600 text-white rounded-lg p-1.5 size-9"/><strong className="text-xl tracking-tight">Relay</strong><span className="ml-3 border-l pl-5 text-zinc-500 hidden sm:block">Operations</span><Badge variant="outline" className="ml-auto gap-2"><Database size={14}/> October 2026 snapshot</Badge></nav></header>
+ return <><header className="border-b bg-white"><nav className="max-w-7xl mx-auto px-5 flex items-center gap-3 h-16"><Activity className="bg-violet-600 text-white rounded-lg p-1.5 size-9"/><strong className="text-xl tracking-tight">Relay</strong><span className="ml-3 border-l pl-5 text-zinc-500 hidden sm:block">Operations</span><a className="ml-auto text-violet-700 font-medium" href="/inspection">Inspection demo ↗</a><Badge variant="outline" className="hidden sm:flex gap-2"><Database size={14}/> October 2026 snapshot</Badge></nav></header>
  <main className="max-w-7xl mx-auto px-5 py-8 space-y-5">
  <div className="flex flex-wrap items-center justify-between gap-4"><div><h1 className="text-3xl font-semibold tracking-tight">Service overview</h1><p className="text-muted-foreground mt-1">Traffic, reliability and spend across your services.</p></div>
  <div className="flex items-center flex-wrap gap-2"><NativeSelect aria-label="Service" className="bg-white" value={service} onChange={e=>S(e.target.value)}><NativeSelectOption value="">All services</NativeSelectOption>{unique(data,'service').sort().map(s=><NativeSelectOption key={s}>{s}</NativeSelectOption>)}</NativeSelect>
@@ -47,4 +48,4 @@ function Dashboard({data}){
  <details className="text-muted-foreground"><summary>Data notes and calculations</summary><p className="mt-2">We normalized payments-api capitalization and removed its duplicate October 12 entry. The October 9 search charge of −$130.28 may be a credit and is excluded pending verification. Missing latency readings for media-resize on October 5 and auth-api on October 15 are skipped. * marks partial coverage. Peak latency is the maximum daily p95. Error rate is total errors divided by total requests.</p></details></main></>
 }
 const root=createRoot(document.getElementById('root'))
-fetch('/api/usage').then(r=>r.json()).then(data=>root.render(<Dashboard data={data}/>)).catch(()=>root.render('Unable to load usage. Reload to retry.'))
+if(location.pathname==='/inspection'){document.title='Inspection follow-up';root.render(<Inspection/>)}else fetch('/api/usage').then(r=>r.json()).then(data=>root.render(<Dashboard data={data}/>)).catch(()=>root.render('Unable to load usage. Reload to retry.'))

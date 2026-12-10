@@ -13,7 +13,7 @@
     "tailwindcss": "^4.3.5"
   },
   "scripts": {
-    "build": "mkdir -p public && esbuild dashboard.jsx --bundle --alias:cn=./ui/utils.js --minify --outfile=public/app.js && tailwindcss -i style.css -o public/app.css --minify && cp index.html public/index.html",
+    "build": "esbuild dashboard.jsx --bundle --alias:cn=./ui/utils.js --minify --outfile=app.js && tailwindcss -i style.css -o app.css --minify && node build-public.js",
     "test": "node --test test.js",
     "start": "node server.js"
   }

@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@import "./inspection.css";
 @source "./ui";
 @source "./dashboard.jsx";
 @theme {
@@ -17,3 +18,44 @@ button,summary,select{cursor:pointer}
 h2{font-size:18px;font-weight:600;letter-spacing:-.025em}
 @media(max-width:600px){[data-slot=card]{padding:16px}}
 
+@source "./inspection.jsx";
+@source "./evidence.jsx";
+@layer components {
+.inspection .counter{display:flex;align-items:center;gap:10px;padding:15px;border:1px solid #e4e4e7;border-radius:14px;background:white;color:#52525b;font-weight:500;text-align:left;box-shadow:0 1px 3px #00000006}
+.inspection .counter strong{margin-left:auto;color:#18181b;font-size:24px;line-height:1}
+.inspection .counter:hover,.inspection .counter[aria-pressed=true]{border-color:#9475ef;background:#faf8ff}
+.inspection [data-slot=card]{padding:19px;gap:15px}
+.inspection [data-slot=card]>button[aria-pressed=true]{box-shadow:inset 3px 0 #7949de}
+.inspection .avatar{display:grid;place-items:center;border-radius:50%;width:42px;height:42px;color:#5141a2;background:#ede9fe}
+.inspection .event{text-align:center;padding:8px 0;border-block:1px solid #eeeef2}
+.inspection .incoming,.inspection .outgoing{max-width:90%;overflow-wrap:anywhere;line-height:1.6}
+.inspection .incoming{align-self:flex-start;background:#ecf8f2;border-bottom-left-radius:3px}
+.inspection .outgoing{align-self:flex-end;background:#f3f1fa;border-bottom-right-radius:3px}
+.inspection .attachment{display:flex;align-items:center;gap:6px;background:white;border:1px solid #cde5da;padding:7px 10px;border-radius:8px;margin-top:8px}
+.inspection textarea{padding:12px;line-height:1.6;resize:vertical}
+.inspection :is(textarea,select):focus-visible{outline:3px solid #ddd6fe;border-color:#8b5cf6}
+.inspection input[type=checkbox]{appearance:none;flex:none;width:35px;height:20px;border-radius:20px;background:#a1a1aa;padding:3px;cursor:pointer}
+.inspection input[type=checkbox]:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:white}
+.inspection input[type=checkbox]:checked{background:#7042d8}
+.inspection input[type=checkbox]:checked:before{transform:translateX(15px)}
+.inspection input[type=checkbox]:disabled{opacity:.5;cursor:default}
+.inspection .primary-action{background:#6938cf;color:white;border-color:transparent}
+.inspection .primary-action:hover{background:#5427ad}
+.inspection .prices{display:grid;grid-template-columns:1fr 1fr;background:#f7f7fa;border:1px solid #ededf1;border-radius:12px;padding:12px 0;font-size:12px}
+.inspection .prices div{padding:0 14px}
+.inspection .prices div+div{border-left:1px solid #dddde4}
+.inspection .prices strong{display:block;font-size:19px;margin-top:3px}
+.inspection .preview{align-self:start}
+.inspection .preview:hover svg[role=img]{outline:2px solid #9674eb}
+.inspection #decision{border-top:1px solid #e4e4e7;padding-top:16px;scroll-margin-top:22px}
+.inspection dialog::backdrop{background:#13111dcc}
+@media(max-width:650px){
+.inspection .counter{padding:10px;gap:6px;font-size:12px}
+.inspection .counter strong{font-size:18px}
+.inspection [data-slot=card]{padding:15px}
+.inspection [data-slot=card]:first-child>button[aria-pressed]{padding:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.inspection [data-slot=card]:first-child>button[aria-pressed]>*{margin:0}
+}
+
+
+}

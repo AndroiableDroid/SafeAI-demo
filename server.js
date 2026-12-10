@@ -13,7 +13,8 @@ function clean(input){
 }
 const rows=clean(require('./service-usage.json'))
 const server=http.createServer((req,res)=>{
- const path=req.url.split('?')[0]
+ const url=req.url.split('?')[0]
+ const path=url==='/inspection'?'/':url
  if(path==='/api/usage'){
   res.setHeader('Content-Type','application/json')
   return res.end(JSON.stringify(rows))
@@ -24,4 +25,3 @@ const server=http.createServer((req,res)=>{
 })
 if(require.main===module)server.listen(3000,'127.0.0.1',()=>console.log('http://127.0.0.1:3000'))
 module.exports={clean,server}
-
